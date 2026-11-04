@@ -1,0 +1,26 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Données générées (régénérables avec le script)
+data/raw/*.csv
+data/processed/*
+!data/processed/.gitkeep
+
+# Base de données
+*.db
+*.sqlite
+
+# Secrets éventuels
+.env
