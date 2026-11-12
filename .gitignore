@@ -9,16 +9,20 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Notebooks
 .ipynb_checkpoints/
 
-# Données générées (régénérables avec le script)
+# Données générées (régénérables avec les scripts)
 data/raw/*.csv
 data/processed/*
 !data/processed/.gitkeep
 
-# Base de données
+# Logs
+logs/
+
+# Base de données locales
 *.db
 *.sqlite
 

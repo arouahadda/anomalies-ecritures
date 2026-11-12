@@ -12,7 +12,28 @@ FICHIER_JOURNAL = DATA_RAW / "journal_ecritures.csv"
 FICHIER_VERITE = DATA_RAW / "verite_terrain.csv" 
 FICHIER_VERITE_QUALITE = DATA_RAW / "verite_terrain_qualite.csv"
 FICHIER_PLAN = DATA_REF / "plan_comptable.csv"
-FICHIER_QUALITE = DATA_RAW / "verite_terrain_qualite.csv"
+
+FICHIER_TAUX_SECOURS = DATA_REF / "taux_change_secours.csv"
+
+FICHIER_DB = DATA_PROCESSED / "journal.db"
+FICHIER_REJETS = DATA_PROCESSED / "rejets.db"
+FICHIER_BILAN = DATA_PROCESSED / "bilan_ingestion.csv"
+TOLERANCE_EQUILIBRE = 0.005
+
+COLONNES_JOURNAL = [
+    "id_ecriture", "id_ligne", "date_comptable", "compte", "libelle_compte",
+    "debit", "credit", "devise", "saisi_par", "approuve_par",
+    "tiers", "description", "centre_de_cout",
+]
+
+COLONNES_OBLIGATOIRES = [c for c in COLONNES_JOURNAL if c != "approuve_par"]
+
+def creer_dossier():
+    for dossier in (DATA_RAW, DATA_REF, DATA_PROCESSED, DOSSIER_LOGS):
+        dossier.mkdir(parents=True, exist_ok=True)
+
+DOSSIER_LOGS = ROOT / "logs"
+FICHIER_LOG = DOSSIER_LOGS / "pipeline.log"
 
 SEED = 42
 EXERCICE = 2025
@@ -27,6 +48,8 @@ N_ACHATS = 6000
 N_VENTES = 5800
 N_CAISSE = 400
 
+DEVISES_CONNUES = ["MAD", "EUR", "USD"]
+
 TAUX_ANOMALIES = 0.015
 REPARTITION_ANOMALIES = {
     "desequilibre": 0.14, "separation_taches": 0.15, "doublon": 0.14,
@@ -34,3 +57,7 @@ REPARTITION_ANOMALIES = {
     "seuil_approbation": 0.15, "montant_extreme": 0.11,
 }
 TAUX_ERREURS_QUALITE = 0.004
+
+def creer_dossiers():
+    DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
+    DOSSIER_LOGS.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,3 @@
-import collections
 from datetime import date, timedelta
 import copy
 from collections import Counter
@@ -6,9 +5,8 @@ from collections import Counter
 import pandas as pd
 import numpy as np
 from faker import Faker
-import holidays
-import config 
-from reference_data import PLAN_COMPTABLE
+from . import config
+from .reference_data import PLAN_COMPTABLE
 
 USERS = [f"U{n:02d}" for n in range(1, 11)]
 APPROBATEURS = ["A01", "A02", "A03"]
@@ -725,11 +723,11 @@ if __name__ == "__main__":
 
     df_journal.to_csv(config.FICHIER_JOURNAL, index=False, sep=",", encoding="utf-8", float_format="%.2f")
     df_verite.to_csv(config.FICHIER_VERITE, index=False, sep=",", encoding="utf-8", float_format="%.2f")
-    df_qualite.to_csv(config.FICHIER_QUALITE, index=False, sep=",", encoding="utf-8", float_format="%.2f")
+    df_qualite.to_csv(config.FICHIER_VERITE_QUALITE, index=False, sep=",", encoding="utf-8", float_format="%.2f")
 
     print("Journal enregistre :", config.FICHIER_JOURNAL)
     print("Vérité terrain enregistre :", config.FICHIER_VERITE)
-    print("Qualité enregistre :", config.FICHIER_QUALITE)
+    print("Qualité enregistre :", config.FICHIER_VERITE_QUALITE)
 
     df = pd.read_csv(config.FICHIER_JOURNAL)
     vt = pd.read_csv(config.FICHIER_VERITE)
@@ -737,7 +735,7 @@ if __name__ == "__main__":
     print("\nNombre d'anomalies par type :")
     print(vt["anomalie"].value_counts())
     
-    dq = pd.read_csv(config.FICHIER_QUALITE)
+    dq = pd.read_csv(config.FICHIER_VERITE_QUALITE)
 
     print("\nNombre d'erreurs de qualité par type :")
     print(dq["type_erreur"].value_counts())
@@ -784,7 +782,7 @@ if __name__ == "__main__":
     ]
 
     dates_non_ouvrables = df_non_weekend[
-        (df_non_weekend["date_comptable"].dt.weekday >= 5)
+        (df_non_weekend["date_comptable"].dt.day_of_week >= 5)
         | (df_non_weekend["date_comptable"].dt.date.isin(non_ouvres))
     ]
 
