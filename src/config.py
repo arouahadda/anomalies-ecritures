@@ -34,6 +34,7 @@ def creer_dossier():
 
 DOSSIER_LOGS = ROOT / "logs"
 FICHIER_LOG = DOSSIER_LOGS / "pipeline.log"
+DOSSIER_SQL = ROOT / "sql"
 
 SEED = 42
 EXERCICE = 2025
