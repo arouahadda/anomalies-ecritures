@@ -1,0 +1,58 @@
+SET ThousandSep=',';
+SET DecimalSep='.';
+SET MoneyThousandSep=',';
+SET MoneyDecimalSep='.';
+
+// ---------- Table des faits : une ligne par écriture ----------
+Ecritures:
+LOAD
+    id_ecriture,
+    Date#(date_comptable, 'YYYY-MM-DD') AS date_comptable,
+    type_ecriture, tiers, devise, montant_mad, montant_devise,
+    compte_principal, centre_de_cout, saisi_par, approuve_par, description,
+    regle_desequilibre, regle_separation_taches, regle_weekend_ferie,
+    regle_seuil_approbation, regle_montant_rond, regle_montant_extreme, regle_doublon,
+    nb_regles, score_modele, pct_modele, score_risque,
+    signalee, source_signal, motifs
+FROM [lib://DataFiles/ecritures_enrichies.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+// ---------- Une ligne par (écriture, signal) : anomalies par type ----------
+Signalements:
+LOAD id_ecriture, signal, raison
+FROM [lib://DataFiles/signalements.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+// ---------- Dimensions ----------
+Calendrier:
+LOAD
+    Date#(date_comptable, 'YYYY-MM-DD') AS date_comptable,
+    annee, mois, numero_mois, nom_mois, jour_semaine, nom_jour, est_weekend, est_ferie
+FROM [lib://DataFiles/dim_calendrier.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+Comptes:
+LOAD compte AS compte_principal, libelle_compte, classe
+FROM [lib://DataFiles/dim_comptes.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+Utilisateurs:
+LOAD id_utilisateur AS saisi_par, role
+FROM [lib://DataFiles/dim_utilisateurs.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+// ---------- Benford et qualité des données ----------
+BenfordDistribution:
+LOAD chiffre, attendu, observe, ecart
+FROM [lib://DataFiles/benford_distribution.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+BenfordCompte:
+LOAD groupe AS compte_principal, n, mad, chi2, rejet_chi2, etendue_ordres, applicable, conclusion
+FROM [lib://DataFiles/benford_par_compte.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+Bilan:
+LOAD mesure, valeur
+FROM [lib://DataFiles/bilan_ingestion.csv]
+(txt, utf8, embedded labels, delimiter is ',', msq);

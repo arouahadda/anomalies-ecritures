@@ -19,10 +19,4 @@ def lire_sources():
         keep_default_na = False
     )
 
-    print("\nQuelques dates du journal :")
-    print(df_journal["date_comptable"].head(15).tolist())
-
-    print("\nFormats de dates les plus fréquents :")
-    print(df_journal["date_comptable"].value_counts().head(10))
-
     return df_journal[config.COLONNES_JOURNAL], df_plan

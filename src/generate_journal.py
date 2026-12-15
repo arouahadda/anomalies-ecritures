@@ -454,14 +454,18 @@ def assembler(ecritures):
         anomalie = e.get("anomalie")
 
         if anomalie:
+            detail = None
+            if anomalie == "doublon":
+                detail = f"Copie de {e['origine']['id']}"
             verite.append({
                 "id_ecriture": e["id"],
-                "anomalie": anomalie
+                "anomalie": anomalie,
+                "detail": detail
             })
 
     df_verite = pd.DataFrame(
         verite,
-        columns=["id_ecriture", "anomalie"]
+        columns=["id_ecriture", "anomalie", "detail"]
         )
 
     return df_journal, df_verite
@@ -590,6 +594,7 @@ def injecter_anomalies(ecritures, fournisseurs, ouvres, non_ouvres):
         if rng.random() < 0.4:
             copie["saisisseur"] = str(rng.choice(USERS))
         copie["anomalie"] = "doublon"
+        copie["origine"] = orig
         nouvelles.append(copie)
 
     # type 4 : montant rond , concentres sur 5 fournisseurs

@@ -50,7 +50,7 @@ def valider_lignes(df_journal, df_plan):
     motifs = pd.Series("", index=df.index)
     for nom, masque in regles.items():
         motifs = motifs.where(~masque, motifs + nom + "; ")
-    motifs = motifs.str.rstrip(";")
+    motifs = motifs.str.rstrip("; ")
 
     # 6. Rejet de l'ecriture entire
     ligne_invalide = motifs != ""

@@ -159,7 +159,7 @@ def obtenir_taux(date_debut, date_fin):
     date_fin = pd.to_datetime(date_fin)
     debut_marge = date_debut - timedelta(days=MARGE_JOURS)
     try:
-        print("Tentative de recuperation depuis Frankfurter...")
+        logger.info("Tentative de recuperation depuis Frankfurter...")
 
         df_brut = recuperer_taux_api(debut_marge.strftime("%Y-%m-%d"), date_fin.strftime("%Y-%m-%d"))
         df_taux = preparer_taux(df_brut)

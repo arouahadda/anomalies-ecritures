@@ -59,6 +59,16 @@ REPARTITION_ANOMALIES = {
 }
 TAUX_ERREURS_QUALITE = 0.004
 
+SEUIL_ZONE_BASSE = 0.90 # zone "juste sous seuil"
+FENETRE_FRACTIONNEMENT_JOURS = 2 # facture d'un meme fournisseur a moin de n jour
+FENETRE_DOUBLONS_JOURS = 7
+FRAGMENT_MIN = 0.5 # facture fractionnee a moi de 35% du seuil
+RONDS_MIN_PAR_FOURNISSEUR = 3 # nombre minimal de factures rondes chez un meme fournisseur
+Z_EXTREME = 4.0  # seuil du z-score robuste (mediane/MAD) sur le log du montant
+
+N_ARBRES = 300
+Q_MODELE = 0.005
+
 def creer_dossiers():
     DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
     DOSSIER_LOGS.mkdir(parents=True, exist_ok=True)
