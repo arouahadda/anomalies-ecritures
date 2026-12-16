@@ -1,6 +1,6 @@
 # Détection d’anomalies dans les écritures comptables
 
-Ce projet de portfolio applique des contrôles de qualité et des tests d’écritures à un grand livre synthétique.
+Ce projet applique des contrôles de qualité et des tests d’écritures à un grand livre synthétique.
 Le pipeline rapproche les populations traitées, produit des signalements motivés et exporte les résultats pour Qlik Sense.
 
 > **English summary**
